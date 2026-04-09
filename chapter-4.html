@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.4: Dot Products & Similarity — Linear Algebra for AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📐 Linear Algebra for AI</span></a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">Chapter 4 — Dot Products &amp; Similarity</span>
+      <div class="top-bar-nav">
+        <a href="chapter-3.html">← Ch.3</a>
+        <a href="chapter-5.html" class="next-btn">Next Chapter →</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="chapter-tag">📐 Chapter 4 of 6</div>
+      <h1 class="chapter-title">Dot Products &amp; Similarity</h1>
+      <p class="chapter-intro">How do you measure whether two things are "similar"? This is one of AI's most fundamental questions — and the answer is the dot product. It's how search engines rank results, how recommendation systems find what you'll like, and how AI attention mechanisms work.</p>
+
+      <h2>The Dot Product</h2>
+      <p>The <strong>dot product</strong> of two vectors is a single number — a scalar. You compute it by multiplying corresponding elements and summing the results.</p>
+
+      <div class="math-block">
+        <strong>a</strong> · <strong>b</strong> = a₁b₁ + a₂b₂ + a₃b₃ + … + aₙbₙ
+      </div>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell highlight">3</div></div>
+            <div class="matrix-row"><div class="matrix-cell highlight">-1</div></div>
+            <div class="matrix-row"><div class="matrix-cell highlight">2</div></div>
+          </div>
+          <div class="matrix-label">·</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell highlight">4</div></div>
+            <div class="matrix-row"><div class="matrix-cell highlight">2</div></div>
+            <div class="matrix-row"><div class="matrix-cell highlight">1</div></div>
+          </div>
+          <div class="matrix-label">=</div>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--emerald);">12</div>
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-mid); margin-top:0.75rem;">(3×4) + (−1×2) + (2×1) = 12 − 2 + 2 = <strong>12</strong></div>
+        <div class="vis-caption">The dot product of [3, −1, 2] and [4, 2, 1] is 12.</div>
+      </div>
+
+      <h2>What Does the Dot Product Mean?</h2>
+      <p>The dot product measures how much two vectors <strong>point in the same direction</strong>. There are three key cases:</p>
+
+      <table class="comparison-table">
+        <thead><tr><th>Dot Product Value</th><th>What It Means</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Large positive</strong></td><td>Vectors point in roughly the same direction — highly similar</td></tr>
+          <tr><td><strong>Near zero</strong></td><td>Vectors are perpendicular (orthogonal) — unrelated</td></tr>
+          <tr><td><strong>Large negative</strong></td><td>Vectors point in opposite directions — dissimilar / opposing</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <div class="callout-header"><span class="icon">💡</span> The Geometric Formula</div>
+        <p><strong>a · b = ‖a‖ ‖b‖ cos(θ)</strong></p>
+        <p>Where θ is the angle between the vectors. When they point the same way (θ=0°), cos(0)=1 and the dot product is maximized. When they're perpendicular (θ=90°), cos(90°)=0.</p>
+      </div>
+
+      <h2>Cosine Similarity</h2>
+      <p>The problem with raw dot products: longer vectors produce larger values even if they point the same direction. To get a pure similarity score between −1 and 1, we <strong>normalize</strong> — dividing by the magnitudes. This gives us <em>cosine similarity</em>:</p>
+
+      <div class="math-block">
+        cosine_similarity(a, b) = (a · b) / (‖a‖ × ‖b‖)
+      </div>
+
+      <p>A result of <strong>1</strong> means identical direction (maximally similar), <strong>0</strong> means no relation, and <strong>−1</strong> means opposite.</p>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Semantic Search</div>
+        <p>When you search "best pizza near me", a modern AI search engine converts your query into a vector embedding. It then computes the <strong>cosine similarity</strong> between your query vector and millions of document vectors. The pages with the highest similarity scores are returned as results.</p>
+        <p>This is vector search — and it's faster and semantically smarter than old keyword matching. Libraries like FAISS and Pinecone are built entirely around this idea.</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Attention Mechanism</div>
+        <p>The <strong>attention mechanism</strong> in transformers (the "A" in ChatGPT) is built on dot products. To figure out which words in a sentence should "pay attention" to which other words, the model computes a dot product between a Query vector and a Key vector for every pair of words.</p>
+        <p>High dot product = these two words are relevant to each other. This is how "bank" in "river bank" learns to attend to "river" rather than "money."</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Recommendation Systems</div>
+        <p>Netflix, Spotify, Amazon — all use dot products. Each user is a vector (describing their taste). Each item is a vector (describing its qualities). The dot product predicts how much a user will enjoy an item. The items with the highest scores get recommended.</p>
+      </div>
+
+      <!-- INTERACTIVE SIMILARITY DEMO -->
+      <h2>Try It: Similarity Explorer</h2>
+      <p>Adjust the vectors below and watch how their dot product and similarity changes.</p>
+
+      <div class="vis-box" id="sim-demo">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; max-width:480px; margin:0 auto;">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--indigo); margin-bottom:0.5rem;">Vector A = [<span id="a1v">3</span>, <span id="a2v">2</span>]</div>
+            <label style="font-size:0.8rem; color:var(--text-muted);">a₁: <span id="a1-label">3</span></label>
+            <input type="range" min="-5" max="5" value="3" id="a1" style="width:100%;" />
+            <label style="font-size:0.8rem; color:var(--text-muted);">a₂: <span id="a2-label">2</span></label>
+            <input type="range" min="-5" max="5" value="2" id="a2" style="width:100%;" />
+          </div>
+          <div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--amber); margin-bottom:0.5rem;">Vector B = [<span id="b1v">1</span>, <span id="b2v">4</span>]</div>
+            <label style="font-size:0.8rem; color:var(--text-muted);">b₁: <span id="b1-label">1</span></label>
+            <input type="range" min="-5" max="5" value="1" id="b1" style="width:100%;" />
+            <label style="font-size:0.8rem; color:var(--text-muted);">b₂: <span id="b2-label">4</span></label>
+            <input type="range" min="-5" max="5" value="4" id="b2" style="width:100%;" />
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; display:flex; gap:2rem; justify-content:center; flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.1em;">Dot Product</div>
+            <div style="font-size:2rem; font-weight:800; color:var(--indigo);" id="dot-result">11</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.1em;">Cosine Similarity</div>
+            <div style="font-size:2rem; font-weight:800;" id="cos-result">0.85</div>
+          </div>
+        </div>
+        <div class="vis-caption" id="sim-label">Fairly similar — both vectors point in a similar direction.</div>
+      </div>
+
+      <!-- EXERCISES -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Compute the Dot Product</h3>
+        </div>
+        <p class="exercise-question">What is the dot product of <strong>a = [2, 3, 1]</strong> and <strong>b = [4, 0, 5]</strong>?</p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex1-input" placeholder="?" />
+          <button class="btn-check" id="ex1-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex1-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Interpreting Similarity</h3>
+        </div>
+        <p class="exercise-question">Two word embeddings have a cosine similarity of 0.94. What does this mean in the context of AI?</p>
+        <div class="ex-options" id="ex2">
+          <button class="ex-option"><span class="option-letter">A</span> The words are completely unrelated</button>
+          <button class="ex-option"><span class="option-letter">B</span> The words have opposite meanings</button>
+          <button class="ex-option"><span class="option-letter">C</span> The words have very similar meanings or are used in similar contexts</button>
+          <button class="ex-option"><span class="option-letter">D</span> The dot product is 0</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Orthogonal Vectors</h3>
+        </div>
+        <p class="exercise-question">What is the dot product of <strong>a = [1, 0]</strong> and <strong>b = [0, 1]</strong>?</p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex3-input" placeholder="?" />
+          <button class="btn-check" id="ex3-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex3-feedback"></div>
+      </div>
+
+      <button class="mark-complete-btn" id="mark-complete" data-chapter="chapter-4">
+        Mark Chapter Complete →
+      </button>
+
+      <div class="chapter-nav-footer">
+        <a href="chapter-3.html">← Ch.3: Matrix Multiplication</a>
+        <a href="chapter-5.html" class="next-chapter">Ch.5: Linear Transformations →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/progress.js"></script>
+  <script>
+    // Similarity demo
+    function updateSim() {
+      const a1 = parseFloat(document.getElementById('a1').value);
+      const a2 = parseFloat(document.getElementById('a2').value);
+      const b1 = parseFloat(document.getElementById('b1').value);
+      const b2 = parseFloat(document.getElementById('b2').value);
+
+      document.getElementById('a1-label').textContent = a1;
+      document.getElementById('a2-label').textContent = a2;
+      document.getElementById('b1-label').textContent = b1;
+      document.getElementById('b2-label').textContent = b2;
+      document.getElementById('a1v').textContent = a1;
+      document.getElementById('a2v').textContent = a2;
+      document.getElementById('b1v').textContent = b1;
+      document.getElementById('b2v').textContent = b2;
+
+      const dot = a1*b1 + a2*b2;
+      const magA = Math.sqrt(a1*a1 + a2*a2);
+      const magB = Math.sqrt(b1*b1 + b2*b2);
+      const cos = (magA === 0 || magB === 0) ? 0 : dot / (magA * magB);
+
+      document.getElementById('dot-result').textContent = dot;
+      const cosEl = document.getElementById('cos-result');
+      cosEl.textContent = cos.toFixed(2);
+      cosEl.style.color = cos > 0.5 ? 'var(--emerald)' : cos > 0 ? 'var(--amber)' : cos > -0.5 ? 'var(--text-muted)' : 'var(--rose)';
+
+      let label = '';
+      if (cos > 0.8) label = 'Very similar — vectors point in nearly the same direction.';
+      else if (cos > 0.4) label = 'Somewhat similar — vectors share a direction but differ.';
+      else if (cos > -0.2) label = 'Mostly unrelated — vectors are nearly perpendicular.';
+      else label = 'Opposing — these vectors point in very different directions.';
+      document.getElementById('sim-label').textContent = label;
+    }
+    ['a1','a2','b1','b2'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSim);
+    });
+    updateSim();
+
+    initNumericCheck('ex1-input','ex1-btn','ex1-feedback', 13, '(2×4) + (3×0) + (1×5) = 8 + 0 + 5 = 13.');
+    initMCQ('ex2', 2, 'Cosine similarity near 1 means the vectors point in nearly the same direction. In word embeddings, this means the words are semantically very similar — like "happy" and "joyful".');
+    initNumericCheck('ex3-input','ex3-btn','ex3-feedback', 0, '(1×0) + (0×1) = 0. These vectors are perpendicular (orthogonal) — they share no direction. This means they are completely unrelated.');
+  </script>
+</body>
+</html>

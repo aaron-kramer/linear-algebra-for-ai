@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.2: Matrices — Linear Algebra for AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📐 Linear Algebra for AI</span></a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">Chapter 2 — Matrices</span>
+      <div class="top-bar-nav">
+        <a href="chapter-1.html">← Ch.1</a>
+        <a href="chapter-3.html" class="next-btn">Next Chapter →</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="chapter-tag">📐 Chapter 2 of 6</div>
+      <h1 class="chapter-title">Matrices</h1>
+      <p class="chapter-intro">A matrix is a rectangular grid of numbers arranged in rows and columns. Think of it as a spreadsheet. One of the most versatile objects in all of mathematics — and the backbone of every neural network.</p>
+
+      <h2>What is a Matrix?</h2>
+      <p>While a vector is a list of numbers (1D), a <strong>matrix</strong> is a 2D grid of numbers. Each number sits at the intersection of a row and a column.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix-label" style="color:var(--indigo); font-weight:700;">A =</div>
+          <div class="matrix">
+            <div class="matrix-row">
+              <div class="matrix-cell highlight">2</div>
+              <div class="matrix-cell">5</div>
+              <div class="matrix-cell">1</div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-cell">0</div>
+              <div class="matrix-cell">-3</div>
+              <div class="matrix-cell highlight">7</div>
+            </div>
+          </div>
+        </div>
+        <div class="vis-caption">A 2×3 matrix (2 rows, 3 columns). We say A is "2 by 3."</div>
+      </div>
+
+      <h2>Dimensions &amp; Indexing</h2>
+      <p>A matrix with <strong>m rows</strong> and <strong>n columns</strong> is called an <em>m × n matrix</em>. We refer to individual elements using row and column indices: <span class="inline-math">A[i][j]</span> is the element in row i, column j.</p>
+
+      <table class="comparison-table">
+        <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>m × n</td><td>m rows, n columns</td><td>3×4 has 12 elements</td></tr>
+          <tr><td>Square matrix</td><td>m = n (same rows &amp; cols)</td><td>2×2, 3×3</td></tr>
+          <tr><td>A[1][2]</td><td>Row 1, Column 2</td><td>In a 3×3 matrix, that's the top-middle entry</td></tr>
+          <tr><td>Row vector</td><td>A matrix with 1 row</td><td>[4, 7, 2] — a 1×3 matrix</td></tr>
+          <tr><td>Column vector</td><td>A matrix with 1 column</td><td>A 3×1 matrix — same as a vector!</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <div class="callout-header"><span class="icon">💡</span> Vectors are just matrices</div>
+        <p>A column vector with n components is exactly the same as an n×1 matrix. This is why vectors and matrices play so nicely together — they're the same kind of object, just different shapes.</p>
+      </div>
+
+      <h2>Special Matrices</h2>
+      <h3>The Identity Matrix (I)</h3>
+      <p>The identity matrix is the matrix equivalent of the number 1. It has 1s on the diagonal and 0s everywhere else. Multiplying any matrix by I leaves it unchanged.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix-label">I =</div>
+          <div class="matrix">
+            <div class="matrix-row">
+              <div class="matrix-cell result">1</div><div class="matrix-cell">0</div><div class="matrix-cell">0</div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-cell">0</div><div class="matrix-cell result">1</div><div class="matrix-cell">0</div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-cell">0</div><div class="matrix-cell">0</div><div class="matrix-cell result">1</div>
+            </div>
+          </div>
+        </div>
+        <div class="vis-caption">The 3×3 identity matrix. Ones on the diagonal, zeros everywhere else.</div>
+      </div>
+
+      <h3>The Zero Matrix</h3>
+      <p>All entries are zero. Like the number 0, adding a zero matrix to any matrix leaves it unchanged.</p>
+
+      <h3>The Transpose</h3>
+      <p>The <strong>transpose</strong> of a matrix flips it along its diagonal — rows become columns and columns become rows. We write it as <span class="inline-math">Aᵀ</span>.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix-label">A =</div>
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell">1</div><div class="matrix-cell">2</div><div class="matrix-cell">3</div></div>
+            <div class="matrix-row"><div class="matrix-cell">4</div><div class="matrix-cell">5</div><div class="matrix-cell">6</div></div>
+          </div>
+          <div class="matrix-label">→ Aᵀ =</div>
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell">1</div><div class="matrix-cell">4</div></div>
+            <div class="matrix-row"><div class="matrix-cell">2</div><div class="matrix-cell">5</div></div>
+            <div class="matrix-row"><div class="matrix-cell">3</div><div class="matrix-cell">6</div></div>
+          </div>
+        </div>
+        <div class="vis-caption">Transposing a 2×3 matrix gives a 3×2 matrix. Row 1 becomes Column 1.</div>
+      </div>
+
+      <h2>Matrix Addition</h2>
+      <p>Just like vectors, you add matrices element-by-element. Both matrices must have the same dimensions.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell">1</div><div class="matrix-cell">2</div></div>
+            <div class="matrix-row"><div class="matrix-cell">3</div><div class="matrix-cell">4</div></div>
+          </div>
+          <div class="matrix-label">+</div>
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell">5</div><div class="matrix-cell">6</div></div>
+            <div class="matrix-row"><div class="matrix-cell">7</div><div class="matrix-cell">8</div></div>
+          </div>
+          <div class="matrix-label">=</div>
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell result">6</div><div class="matrix-cell result">8</div></div>
+            <div class="matrix-row"><div class="matrix-cell result">10</div><div class="matrix-cell result">12</div></div>
+          </div>
+        </div>
+        <div class="vis-caption">1+5=6, 2+6=8, 3+7=10, 4+8=12. Each position added independently.</div>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Datasets as Matrices</div>
+        <p>Every dataset fed into a machine learning model is a matrix. Each <strong>row</strong> is one example (one patient, one image, one transaction). Each <strong>column</strong> is one feature (age, pixel value, purchase amount).</p>
+        <p>A dataset of 10,000 images, each 28×28 pixels = a matrix of shape 10,000 × 784. Training a model means learning to transform this matrix into correct predictions.</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Weight Matrices</div>
+        <p>The "learned knowledge" stored inside a neural network lives in <strong>weight matrices</strong>. Every layer of a neural network is essentially a matrix. When GPT-4 responds to your prompt, it's performing billions of matrix operations in sequence, each one stored as a learned weight matrix.</p>
+      </div>
+
+      <!-- EXERCISES -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Matrix Dimensions</h3>
+        </div>
+        <p class="exercise-question">Consider this matrix:<br><br>
+          B = [[1, 0, 3, 2], [5, 8, 1, 4], [0, 2, 7, 6]]<br><br>
+          How many <strong>columns</strong> does B have?
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex1-input" placeholder="?" />
+          <button class="btn-check" id="ex1-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex1-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Reading a Matrix Entry</h3>
+        </div>
+        <p class="exercise-question">In this matrix M:<br><br>
+          [[3, 7, 2], [1, 5, 9], [8, 4, 6]]<br><br>
+          What is the value at M[2][3] (row 2, column 3)?
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex2-input" placeholder="?" />
+          <button class="btn-check" id="ex2-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex2-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Transpose</h3>
+        </div>
+        <p class="exercise-question">If A is a 3×5 matrix, what are the dimensions of Aᵀ (A transposed)?</p>
+        <div class="ex-options" id="ex3">
+          <button class="ex-option"><span class="option-letter">A</span> 3×5 (stays the same)</button>
+          <button class="ex-option"><span class="option-letter">B</span> 5×3</button>
+          <button class="ex-option"><span class="option-letter">C</span> 15×1</button>
+          <button class="ex-option"><span class="option-letter">D</span> 1×15</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <button class="mark-complete-btn" id="mark-complete" data-chapter="chapter-2">
+        Mark Chapter Complete →
+      </button>
+
+      <div class="chapter-nav-footer">
+        <a href="chapter-1.html">← Ch.1: Vectors</a>
+        <a href="chapter-3.html" class="next-chapter">Ch.3: Matrix Multiplication →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/progress.js"></script>
+  <script>
+    initNumericCheck('ex1-input','ex1-btn','ex1-feedback', 4, 'Each row has 4 numbers: 1, 0, 3, 2. So B is a 3×4 matrix — 3 rows, 4 columns.');
+    initNumericCheck('ex2-input','ex2-btn','ex2-feedback', 9, 'Row 2 is [1, 5, 9]. Column 3 of that row is 9.');
+    initMCQ('ex3', 1, 'Transposing swaps dimensions. A 3×5 matrix becomes a 5×3 matrix — rows become columns and vice versa.');
+  </script>
+</body>
+</html>

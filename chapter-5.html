@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.5: Linear Transformations — Linear Algebra for AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📐 Linear Algebra for AI</span></a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">Chapter 5 — Linear Transformations</span>
+      <div class="top-bar-nav">
+        <a href="chapter-4.html">← Ch.4</a>
+        <a href="chapter-6.html" class="next-btn">Next Chapter →</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="chapter-tag">📐 Chapter 5 of 6</div>
+      <h1 class="chapter-title">Linear Transformations</h1>
+      <p class="chapter-intro">A matrix isn't just a grid of numbers — it's a machine that transforms space. It takes a vector and moves it somewhere new, in a perfectly consistent and predictable way. This is what every layer in a neural network does to your data.</p>
+
+      <h2>What is a Transformation?</h2>
+      <p>A <strong>transformation</strong> is a function that takes an input vector and produces an output vector. A <strong>linear</strong> transformation is one that:</p>
+      <ul>
+        <li>Preserves vector addition: <strong>T(a + b) = T(a) + T(b)</strong></li>
+        <li>Preserves scalar multiplication: <strong>T(c·a) = c·T(a)</strong></li>
+      </ul>
+      <p>Every matrix multiplication <span class="inline-math">y = Ax</span> is a linear transformation. The matrix A fully defines how the space moves.</p>
+
+      <h2>What Can a Matrix Do to Space?</h2>
+      <p>Depending on its values, a matrix can rotate, scale, reflect, or shear vectors. Let's see the classic examples:</p>
+
+      <!-- Transformation canvas demo -->
+      <div class="vis-box">
+        <canvas id="transform-canvas" width="480" height="300" style="max-width:100%;"></canvas>
+        <div style="margin-top:1rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;" id="transform-btns">
+          <button onclick="setTransform('identity')" class="btn-check" id="btn-identity">Identity</button>
+          <button onclick="setTransform('scale')" class="btn-check" style="background:var(--amber);" id="btn-scale">Scale ×2</button>
+          <button onclick="setTransform('rotate')" class="btn-check" style="background:var(--emerald);" id="btn-rotate">Rotate 45°</button>
+          <button onclick="setTransform('reflect')" class="btn-check" style="background:var(--rose);" id="btn-reflect">Reflect</button>
+          <button onclick="setTransform('shear')" class="btn-check" style="background:#7c3aed;" id="btn-shear">Shear</button>
+        </div>
+        <div class="vis-caption" id="transform-caption">Identity: A = [[1,0],[0,1]] — no change, every vector stays where it is.</div>
+      </div>
+
+      <h2>The Standard Transformations</h2>
+
+      <table class="comparison-table">
+        <thead><tr><th>Transformation</th><th>Matrix</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Identity</strong></td>
+            <td><span class="inline-math">[[1,0],[0,1]]</span></td>
+            <td>Does nothing — every vector stays where it is</td>
+          </tr>
+          <tr>
+            <td><strong>Scale by 2</strong></td>
+            <td><span class="inline-math">[[2,0],[0,2]]</span></td>
+            <td>Doubles the length of every vector</td>
+          </tr>
+          <tr>
+            <td><strong>Rotate 90°</strong></td>
+            <td><span class="inline-math">[[0,−1],[1,0]]</span></td>
+            <td>Rotates all vectors 90° counter-clockwise</td>
+          </tr>
+          <tr>
+            <td><strong>Reflect (x-axis)</strong></td>
+            <td><span class="inline-math">[[1,0],[0,−1]]</span></td>
+            <td>Flips space over the horizontal axis</td>
+          </tr>
+          <tr>
+            <td><strong>Shear</strong></td>
+            <td><span class="inline-math">[[1,1],[0,1]]</span></td>
+            <td>Slants space horizontally — like leaning a rectangle into a parallelogram</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Composing Transformations</h2>
+      <p>When you apply transformation A then transformation B, the combined effect is the single matrix <strong>BA</strong>. This is why matrix multiplication is non-commutative — "rotate then scale" is different from "scale then rotate".</p>
+      <p>A neural network with 5 layers applies 5 transformations in sequence. The data is moved through 5 different spaces before a final prediction is made.</p>
+
+      <h2>The Inverse of a Matrix</h2>
+      <p>If a matrix A transforms vectors one way, its <strong>inverse A⁻¹</strong> undoes that transformation. <span class="inline-math">A × A⁻¹ = I</span> (the identity).</p>
+      <p>Not all matrices have an inverse. A matrix that "squashes" all of space onto a line or a plane loses information — you can't undo it. These are called <strong>singular</strong> matrices, and their determinant is 0.</p>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — What Neural Layers Actually Do</div>
+        <p>Every layer of a neural network is a linear transformation followed by a non-linear "activation function" (like ReLU). The matrix multiplication transforms the data into a new space. The activation adds the non-linearity that lets the network learn complex patterns.</p>
+        <p>Deep networks stack many of these transformations. By the final layer, the network has warped and re-arranged the input space until similar inputs end up close together and different inputs are far apart. That's what "learning representations" means.</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Embeddings as Transformations</div>
+        <p>When an AI embeds a word into a 512-dimensional vector space, it's applying a learned linear transformation to a one-hot input. The embedding matrix is just a lookup table for the transformation. Each word gets mapped to a position in high-dimensional space that captures its meaning relative to all other words.</p>
+      </div>
+
+      <h2>The Determinant</h2>
+      <p>The <strong>determinant</strong> of a 2×2 matrix is a single number that tells you how much the transformation scales area. For <span class="inline-math">[[a,b],[c,d]]</span>:</p>
+      <div class="math-block">det(A) = ad − bc</div>
+      <ul>
+        <li><strong>det > 0:</strong> transformation preserves orientation</li>
+        <li><strong>det < 0:</strong> transformation flips orientation (mirror)</li>
+        <li><strong>det = 0:</strong> transformation collapses space — matrix is not invertible (singular)</li>
+        <li><strong>|det| > 1:</strong> space expands; <strong>|det| < 1:</strong> space contracts</li>
+      </ul>
+
+      <!-- EXERCISES -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Apply a Transformation</h3>
+        </div>
+        <p class="exercise-question">
+          Apply the transformation matrix A = [[3, 0], [0, 2]] to the vector v = [4, 5].<br><br>
+          What is the <strong>first component</strong> of the result?
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex1-input" placeholder="?" />
+          <button class="btn-check" id="ex1-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex1-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>The Determinant</h3>
+        </div>
+        <p class="exercise-question">What is the determinant of A = [[4, 2], [1, 3]]?</p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex2-input" placeholder="?" />
+          <button class="btn-check" id="ex2-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex2-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Singular or Invertible?</h3>
+        </div>
+        <p class="exercise-question">The matrix B = [[2, 4], [1, 2]] has determinant (2×2) − (4×1) = 4 − 4 = 0. What does this tell us about B?</p>
+        <div class="ex-options" id="ex3">
+          <button class="ex-option"><span class="option-letter">A</span> B is invertible — it undoes its own transformation</button>
+          <button class="ex-option"><span class="option-letter">B</span> B is singular — it collapses space and has no inverse</button>
+          <button class="ex-option"><span class="option-letter">C</span> B scales all vectors by 0</button>
+          <button class="ex-option"><span class="option-letter">D</span> B is the identity matrix</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <button class="mark-complete-btn" id="mark-complete" data-chapter="chapter-5">
+        Mark Chapter Complete →
+      </button>
+
+      <div class="chapter-nav-footer">
+        <a href="chapter-4.html">← Ch.4: Dot Products</a>
+        <a href="chapter-6.html" class="next-chapter">Ch.6: Eigenvalues &amp; PCA →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/progress.js"></script>
+  <script>
+    // Transformation canvas
+    const canvas = document.getElementById('transform-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const cx = W/2, cy = H/2, scale = 40;
+
+    const transforms = {
+      identity: { m: [[1,0],[0,1]], caption: 'Identity: A = [[1,0],[0,1]] — every vector stays exactly where it is.', color: '#4f46e5' },
+      scale:    { m: [[2,0],[0,2]], caption: 'Scale ×2: A = [[2,0],[0,2]] — every vector doubles in length.', color: '#d97706' },
+      rotate:   { m: [[0.707,-0.707],[0.707,0.707]], caption: 'Rotate 45°: A = [[cos45°, −sin45°],[sin45°, cos45°]] — everything rotates.', color: '#059669' },
+      reflect:  { m: [[1,0],[0,-1]], caption: 'Reflect over x-axis: A = [[1,0],[0,−1]] — flips the y component.', color: '#e11d48' },
+      shear:    { m: [[1,1],[0,1]], caption: 'Shear: A = [[1,1],[0,1]] — horizontal slant, like a parallelogram.', color: '#7c3aed' },
+    };
+    let currentTransform = 'identity';
+
+    function toScreen(x, y) { return [cx + x*scale, cy - y*scale]; }
+
+    function applyMatrix(m, x, y) {
+      return [m[0][0]*x + m[0][1]*y, m[1][0]*x + m[1][1]*y];
+    }
+
+    function drawGrid(m, alpha, color) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 0.5;
+      ctx.globalAlpha = alpha;
+      for (let i = -6; i <= 6; i++) {
+        // Vertical lines (x=i)
+        let [x1,y1] = toScreen(...applyMatrix(m, i, -6));
+        let [x2,y2] = toScreen(...applyMatrix(m, i, 6));
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+        // Horizontal lines (y=i)
+        let [x3,y3] = toScreen(...applyMatrix(m, -6, i));
+        let [x4,y4] = toScreen(...applyMatrix(m, 6, i));
+        ctx.beginPath(); ctx.moveTo(x3,y3); ctx.lineTo(x4,y4); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawArrow(x1,y1,x2,y2,color,width) {
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      const angle = Math.atan2(y2-y1,x2-x1);
+      ctx.beginPath();
+      ctx.moveTo(x2,y2);
+      ctx.lineTo(x2-10*Math.cos(angle-0.3), y2-10*Math.sin(angle-0.3));
+      ctx.lineTo(x2-10*Math.cos(angle+0.3), y2-10*Math.sin(angle+0.3));
+      ctx.closePath(); ctx.fill();
+    }
+
+    function draw(t) {
+      const { m, color } = transforms[t];
+      ctx.clearRect(0,0,W,H);
+      // Original grid (faint)
+      drawGrid([[1,0],[0,1]], 0.1, '#9ca3af');
+      // Transformed grid
+      drawGrid(m, 0.3, color);
+      // Original axes
+      drawArrow(...toScreen(0,0), ...toScreen(3,0), '#9ca3af', 1);
+      drawArrow(...toScreen(0,0), ...toScreen(0,3), '#9ca3af', 1);
+      // Transformed basis vectors
+      const [ex, ey] = applyMatrix(m, 3, 0);
+      const [fx, fy] = applyMatrix(m, 0, 3);
+      drawArrow(...toScreen(0,0), ...toScreen(ex,ey), color, 2.5);
+      drawArrow(...toScreen(0,0), ...toScreen(fx,fy), color, 2.5);
+      // Sample vector and transformed
+      const [vx,vy] = [2,1];
+      const [tvx,tvy] = applyMatrix(m,vx,vy);
+      drawArrow(...toScreen(0,0), ...toScreen(vx,vy), '#4b5563', 1.5);
+      drawArrow(...toScreen(0,0), ...toScreen(tvx,tvy), '#4f46e5', 2.5);
+      // Labels
+      ctx.font = '12px Inter'; ctx.fillStyle = '#4f46e5';
+      const [lx,ly] = toScreen(tvx+0.2,tvy+0.2);
+      ctx.fillText('Tv', lx, ly);
+      ctx.fillStyle = '#4b5563';
+      const [ox,oy] = toScreen(vx+0.2,vy+0.2);
+      ctx.fillText('v', ox, oy);
+    }
+
+    function setTransform(t) {
+      currentTransform = t;
+      draw(t);
+      document.getElementById('transform-caption').textContent = transforms[t].caption;
+    }
+    setTransform('identity');
+
+    initNumericCheck('ex1-input','ex1-btn','ex1-feedback', 12, 'Row 1 of A = [3, 0]. (3×4)+(0×5) = 12+0 = 12. This matrix just scales x by 3 and y by 2.');
+    initNumericCheck('ex2-input','ex2-btn','ex2-feedback', 10, '(4×3) − (2×1) = 12 − 2 = 10. Positive determinant means the transformation preserves orientation and scales area by 10.');
+    initMCQ('ex3', 1, 'A determinant of 0 means the transformation collapses space — it maps multiple input vectors to the same output. No information can be recovered, so the matrix has no inverse. It\'s called "singular."');
+  </script>
+</body>
+</html>

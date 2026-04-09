@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Algebra for AI — From Square One</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html">
+        <span>📐 Linear Algebra for AI</span>
+      </a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill"></div>
+      </div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link active">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">📐 Linear Algebra for AI</span>
+      <div class="top-bar-nav">
+        <a href="chapter-1.html" class="next-btn">Start Learning →</a>
+      </div>
+    </div>
+
+    <div class="home-hero">
+      <div class="home-hero-inner">
+        <span class="home-tag">🎓 Free · Interactive · No Prior Math Required</span>
+        <h1>Linear Algebra<br><span>for AI</span></h1>
+        <p>The math that powers every AI model you've ever used — explained from square one, with real exercises and direct connections to how modern AI actually works.</p>
+        <div class="home-cta-row">
+          <a href="chapter-1.html" class="btn-start">Start Chapter 1 →</a>
+          <a href="#chapters" class="btn-outline">See All Chapters</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY THIS MATTERS -->
+    <div style="padding: 3rem 2rem; background: white; border-bottom: 1px solid var(--border);">
+      <div style="max-width: 700px; margin: 0 auto;">
+        <h2 style="font-size:1.5rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:1rem;">Why linear algebra?</h2>
+        <p style="color:var(--text-mid); line-height:1.8; margin-bottom:1rem;">When ChatGPT generates a response, when a recommendation algorithm suggests your next show, when an image model creates art from text — all of it runs on linear algebra under the hood.</p>
+        <p style="color:var(--text-mid); line-height:1.8; margin-bottom:1rem;">Neural networks are just stacks of matrix multiplications. Word embeddings are vectors in high-dimensional space. PCA and attention mechanisms are linear algebraic operations. If you want to truly understand AI — not just use it — this is the foundation.</p>
+        <p style="color:var(--text-mid); line-height:1.8;"><strong style="color:var(--text);">No calculus required. No prior math beyond middle school.</strong> We build every concept from scratch with plain-language explanations, visual examples, and exercises you can actually do.</p>
+      </div>
+    </div>
+
+    <!-- CHAPTER CARDS -->
+    <div id="chapters">
+      <div style="padding: 2.5rem 2rem 0.5rem; max-width:1000px;">
+        <h2 style="font-size:1.3rem; font-weight:800; letter-spacing:-0.02em;">Six Chapters. One Foundation.</h2>
+      </div>
+      <div class="chapters-grid">
+
+        <a href="chapter-1.html" class="chapter-card" data-chapter="chapter-1">
+          <div class="card-num">Chapter 1</div>
+          <span class="card-icon">➡️</span>
+          <div class="card-title">Vectors &amp; Scalars</div>
+          <div class="card-desc">What is a vector? How do you add them, scale them, and why do they matter? We start here.</div>
+          <span class="card-ai-tag">🤖 AI: Feature vectors, word embeddings</span>
+        </a>
+
+        <a href="chapter-2.html" class="chapter-card" data-chapter="chapter-2">
+          <div class="card-num">Chapter 2</div>
+          <span class="card-icon">🔢</span>
+          <div class="card-title">Matrices</div>
+          <div class="card-desc">A matrix is a grid of numbers — and one of the most powerful tools in all of computing.</div>
+          <span class="card-ai-tag">🤖 AI: Weight matrices, datasets as tables</span>
+        </a>
+
+        <a href="chapter-3.html" class="chapter-card" data-chapter="chapter-3">
+          <div class="card-num">Chapter 3</div>
+          <span class="card-icon">✖️</span>
+          <div class="card-title">Matrix Multiplication</div>
+          <div class="card-desc">The operation at the heart of every neural network. Tricky at first, essential forever.</div>
+          <span class="card-ai-tag">🤖 AI: Neural network forward pass</span>
+        </a>
+
+        <a href="chapter-4.html" class="chapter-card" data-chapter="chapter-4">
+          <div class="card-num">Chapter 4</div>
+          <span class="card-icon">🎯</span>
+          <div class="card-title">Dot Products &amp; Similarity</div>
+          <div class="card-desc">How do you measure how "similar" two things are? The dot product is the answer.</div>
+          <span class="card-ai-tag">🤖 AI: Cosine similarity, attention, search</span>
+        </a>
+
+        <a href="chapter-5.html" class="chapter-card" data-chapter="chapter-5">
+          <div class="card-num">Chapter 5</div>
+          <span class="card-icon">🔄</span>
+          <div class="card-title">Linear Transformations</div>
+          <div class="card-desc">Matrices don't just hold numbers — they transform space. This is what neural layers actually do.</div>
+          <span class="card-ai-tag">🤖 AI: Layer activations, dimensionality</span>
+        </a>
+
+        <a href="chapter-6.html" class="chapter-card" data-chapter="chapter-6">
+          <div class="card-num">Chapter 6</div>
+          <span class="card-icon">🔍</span>
+          <div class="card-title">Eigenvalues &amp; PCA</div>
+          <div class="card-desc">Find the hidden structure in data. The math behind how AI compresses and understands the world.</div>
+          <span class="card-ai-tag">🤖 AI: PCA, dimensionality reduction, SVD</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div style="padding: 2.5rem 2rem; text-align:center; border-top:1px solid var(--border); margin-top: 1rem;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">Built to be approachable. Every concept earns its place.</p>
+    </div>
+  </div>
+
+  <script src="js/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.6: Eigenvalues & PCA — Linear Algebra for AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📐 Linear Algebra for AI</span></a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">Chapter 6 — Eigenvalues &amp; PCA</span>
+      <div class="top-bar-nav">
+        <a href="chapter-5.html">← Ch.5</a>
+        <a href="index.html" class="next-btn">Finish →</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="chapter-tag">📐 Chapter 6 of 6</div>
+      <h1 class="chapter-title">Eigenvalues &amp; PCA</h1>
+      <p class="chapter-intro">Some vectors are special. When a matrix transforms them, they don't spin off in a new direction — they just get longer or shorter. These special vectors reveal the hidden structure of a matrix, and are the key to how AI finds patterns in high-dimensional data.</p>
+
+      <h2>Eigenvectors &amp; Eigenvalues</h2>
+      <p>An <strong>eigenvector</strong> of a matrix A is a vector that, when transformed by A, only changes in scale — not direction:</p>
+
+      <div class="math-block">A·<strong>v</strong> = λ·<strong>v</strong></div>
+
+      <p>The scalar λ (lambda) is the <strong>eigenvalue</strong>. It tells you how much the eigenvector was stretched or shrunk.</p>
+
+      <div class="vis-box">
+        <canvas id="eigen-canvas" width="480" height="280" style="max-width:100%;"></canvas>
+        <div class="vis-caption">The green arrow (eigenvector) stays on the same line after transformation. The blue arrow (non-eigenvector) rotates to a new direction.</div>
+      </div>
+
+      <div class="callout callout-concept">
+        <div class="callout-header"><span class="icon">💡</span> Intuition for Eigenvectors</div>
+        <p>Imagine you're stretching a rubber sheet. Most points move and rotate. But some special directions only stretch — they don't rotate. Those are the eigenvectors. The amount of stretching in each direction is the eigenvalue.</p>
+        <p>A matrix with eigenvalue λ=3 in some direction means: vectors in that direction get tripled in length.</p>
+        <p>A matrix with eigenvalue λ=-1 means: vectors in that direction flip and keep the same length.</p>
+      </div>
+
+      <h2>Computing Eigenvalues (The Idea)</h2>
+      <p>We won't go deep into the calculation, but here's the key equation. We want <span class="inline-math">A·v = λ·v</span>, which we can rewrite as <span class="inline-math">(A − λI)·v = 0</span>. For this to have a non-trivial solution, the determinant must be zero:</p>
+
+      <div class="math-block">det(A − λI) = 0</div>
+
+      <p>This is called the <strong>characteristic equation</strong>. Solving it gives you the eigenvalues. For each eigenvalue, you can then find the corresponding eigenvectors.</p>
+
+      <h3>A Simple Example</h3>
+      <p>For A = [[3, 0], [0, 2]], the eigenvalues are simply the diagonal entries: λ₁ = 3 and λ₂ = 2. The eigenvectors are [1, 0] and [0, 1] — the axes themselves. This matrix just scales x by 3 and y by 2, so the axes stay as axes.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell highlight">3</div><div class="matrix-cell">0</div></div>
+            <div class="matrix-row"><div class="matrix-cell">0</div><div class="matrix-cell highlight">2</div></div>
+          </div>
+          <div style="text-align:left; padding:0.5rem;">
+            <div style="margin-bottom:0.5rem; font-size:0.88rem; color:var(--text-mid);">
+              <strong>Eigenvector 1:</strong> [1, 0] &nbsp;&nbsp; λ₁ = <span style="color:var(--emerald); font-weight:700;">3</span>
+            </div>
+            <div style="font-size:0.88rem; color:var(--text-mid);">
+              <strong>Eigenvector 2:</strong> [0, 1] &nbsp;&nbsp; λ₂ = <span style="color:var(--amber); font-weight:700;">2</span>
+            </div>
+          </div>
+        </div>
+        <div class="vis-caption">A diagonal matrix's eigenvectors are the coordinate axes. The eigenvalues are the diagonal entries.</div>
+      </div>
+
+      <h2>Principal Component Analysis (PCA)</h2>
+      <p>PCA is one of the most important algorithms in data science and AI. Here's the problem it solves:</p>
+      <p>Imagine your dataset has 1000 features (dimensions). That's too many to work with efficiently. But maybe most of those features are <em>correlated</em> — they're saying the same thing in slightly different ways. PCA finds the <strong>most important directions in the data</strong> — the directions that capture the most variation.</p>
+      <p>Those directions are <em>eigenvectors</em> of the data's covariance matrix. The corresponding eigenvalues tell you how much variation each direction captures.</p>
+
+      <div class="vis-box">
+        <canvas id="pca-canvas" width="480" height="280" style="max-width:100%;"></canvas>
+        <div class="vis-caption">PCA finds the "principal components" — the directions of greatest spread. PC1 captures the most variance, PC2 the next most.</div>
+      </div>
+
+      <h2>PCA in Steps</h2>
+      <ol style="color:var(--text-mid); line-height:2; margin-left:1.5rem;">
+        <li>Start with a dataset (an m×n matrix — m examples, n features)</li>
+        <li>Center the data (subtract the mean of each feature)</li>
+        <li>Compute the <strong>covariance matrix</strong> — shows how features vary together</li>
+        <li>Find the <strong>eigenvectors and eigenvalues</strong> of the covariance matrix</li>
+        <li>Sort eigenvectors by eigenvalue — largest first</li>
+        <li>Project the data onto the top k eigenvectors → now you have k dimensions instead of n</li>
+      </ol>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Dimensionality Reduction</div>
+        <p>Training a model on 1000-dimensional data is slow and prone to overfitting. PCA can reduce it to, say, 50 dimensions while keeping 95% of the information. The model trains faster, generalizes better, and is easier to interpret.</p>
+        <p>PCA is also used for <strong>data visualization</strong> — projecting high-dimensional embeddings down to 2D so humans can see patterns. Tools like t-SNE and UMAP (used to visualize word embeddings and neural network representations) are inspired by the same eigenvector-based intuition.</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Singular Value Decomposition (SVD)</div>
+        <p><strong>SVD</strong> is the generalization of eigendecomposition to non-square matrices. It decomposes any matrix A = U × Σ × Vᵀ, where U and V are rotation matrices and Σ is a scaling matrix whose diagonal entries are the "singular values."</p>
+        <p>SVD powers: recommendation systems (collaborative filtering), text analysis (Latent Semantic Analysis), image compression, and the underlying math of many neural network training techniques including LoRA (used to fine-tune LLMs efficiently).</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — PageRank &amp; Graph AI</div>
+        <p>Google's original PageRank algorithm finds the dominant eigenvector of the web's link graph. The page with the highest value in that eigenvector is the "most important" page. Graph neural networks, social network analysis, and knowledge graph embeddings all rely on eigenvector ideas.</p>
+      </div>
+
+      <!-- EXERCISES -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Verify an Eigenvector</h3>
+        </div>
+        <p class="exercise-question">
+          A = [[5, 0], [0, 3]]. Is <strong>v = [1, 0]</strong> an eigenvector of A?<br>
+          Compute A·v. What is the <strong>first component</strong> of the result?
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex1-input" placeholder="?" />
+          <button class="btn-check" id="ex1-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex1-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Eigenvalue</h3>
+        </div>
+        <p class="exercise-question">
+          For A = [[5, 0], [0, 3]] and eigenvector v = [1, 0]:<br>
+          Since A·v = [5, 0] = λ·[1, 0], what is the eigenvalue λ?
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex2-input" placeholder="?" />
+          <button class="btn-check" id="ex2-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex2-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Understanding PCA</h3>
+        </div>
+        <p class="exercise-question">In PCA, the first principal component is the eigenvector with the largest eigenvalue. What does this direction represent in the data?</p>
+        <div class="ex-options" id="ex3">
+          <button class="ex-option"><span class="option-letter">A</span> The direction with the least variation — the most "compressed" direction</button>
+          <button class="ex-option"><span class="option-letter">B</span> A randomly chosen direction for projection</button>
+          <button class="ex-option"><span class="option-letter">C</span> The direction that captures the most variance in the data</button>
+          <button class="ex-option"><span class="option-letter">D</span> The direction where all features are equal</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <!-- COURSE COMPLETE -->
+      <div style="background: linear-gradient(135deg, var(--indigo-mist), #f0fdf4); border: 2px solid #c7d2fe; border-radius: var(--radius-lg); padding: 2.5rem; text-align:center; margin: 3rem 0 1rem;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">🎓</div>
+        <h2 style="font-family:var(--font-sans); font-size:1.5rem; font-weight:800; color:var(--text); margin-bottom:0.75rem;">You Made It!</h2>
+        <p style="color:var(--text-mid); max-width:500px; margin:0 auto 1.5rem; line-height:1.75;">You've covered the six pillars of linear algebra that power modern AI: vectors, matrices, matrix multiplication, dot products, linear transformations, and eigenanalysis. You now have the mathematical foundation to understand how neural networks, search, recommendations, and language models actually work.</p>
+        <a href="index.html" class="btn-start" style="display:inline-block;">← Back to Overview</a>
+      </div>
+
+      <button class="mark-complete-btn" id="mark-complete" data-chapter="chapter-6">
+        Mark Chapter Complete →
+      </button>
+
+      <div class="chapter-nav-footer">
+        <a href="chapter-5.html">← Ch.5: Transformations</a>
+        <a href="index.html" class="next-chapter">🏠 Back to Overview</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/progress.js"></script>
+  <script>
+    // Eigenvector visualization
+    (function() {
+      const c = document.getElementById('eigen-canvas');
+      const ctx2 = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const cx = W/2, cy = H/2, sc = 45;
+
+      function ts(x,y) { return [cx+x*sc, cy-y*sc]; }
+      function arrow(x1,y1,x2,y2,color,w) {
+        ctx2.strokeStyle=color; ctx2.fillStyle=color; ctx2.lineWidth=w;
+        ctx2.beginPath(); ctx2.moveTo(x1,y1); ctx2.lineTo(x2,y2); ctx2.stroke();
+        const a=Math.atan2(y2-y1,x2-x1);
+        ctx2.beginPath();
+        ctx2.moveTo(x2,y2);
+        ctx2.lineTo(x2-9*Math.cos(a-0.35),y2-9*Math.sin(a-0.35));
+        ctx2.lineTo(x2-9*Math.cos(a+0.35),y2-9*Math.sin(a+0.35));
+        ctx2.closePath(); ctx2.fill();
+      }
+      // Grid
+      ctx2.strokeStyle='#e5e7eb'; ctx2.lineWidth=0.5;
+      for(let i=-5;i<=5;i++){
+        const [x1,y1]=ts(i,-4), [x2,y2]=ts(i,4);
+        ctx2.beginPath(); ctx2.moveTo(x1,y1); ctx2.lineTo(x2,y2); ctx2.stroke();
+        const [x3,y3]=ts(-5,i), [x4,y4]=ts(5,i);
+        ctx2.beginPath(); ctx2.moveTo(x3,y3); ctx2.lineTo(x4,y4); ctx2.stroke();
+      }
+      // Axes
+      arrow(...ts(-5,0),...ts(5,0),'#9ca3af',1);
+      arrow(...ts(0,-4),...ts(0,4),'#9ca3af',1);
+      // Matrix A = [[2, 1], [0, 2]] — one eigenvector [1,0], eigenvalue 2
+      const A = [[2,1],[0,2]];
+      function applyA(x,y){ return [A[0][0]*x+A[0][1]*y, A[1][0]*x+A[1][1]*y]; }
+      // Eigenvector: v = [1,0], Av = [2,0]
+      arrow(...ts(0,0),...ts(1,0),'#059669',2);
+      const [ex,ey]=applyA(1,0);
+      arrow(...ts(0,0),...ts(ex,ey),'#059669',2.5);
+      ctx2.fillStyle='#059669'; ctx2.font='bold 12px Inter';
+      ctx2.fillText('v (eigenvector)', ...ts(0.1,-0.3));
+      ctx2.fillText('Av = 2v', ...ts(ex+0.1, ey-0.3));
+      // Non-eigenvector: w = [1,1], Aw = [3,2]
+      const wx=1.5, wy=1.5;
+      arrow(...ts(0,0),...ts(wx,wy),'#4b5563',1.5);
+      const [bx,by]=applyA(wx,wy);
+      arrow(...ts(0,0),...ts(bx,by),'#4f46e5',2.5);
+      ctx2.fillStyle='#4b5563'; ctx2.font='12px Inter';
+      ctx2.fillText('w', ...ts(wx+0.1,wy));
+      ctx2.fillStyle='#4f46e5';
+      ctx2.fillText('Aw (rotated!)', ...ts(bx-1.2,by+0.3));
+    })();
+
+    // PCA visualization
+    (function() {
+      const c = document.getElementById('pca-canvas');
+      const ctx3 = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const cx = W/2, cy = H/2;
+      // Generate correlated data cloud
+      const points = [];
+      const rng = (s) => { let x=s; for(let i=0;i<10;i++){x=(x*1664525+1013904223)&0xffffffff;} return (x>>>0)/0xffffffff; };
+      for(let i=0;i<120;i++){
+        const t = rng(i*7+3)*Math.PI*2;
+        const r1 = rng(i*13+7)*60;
+        const r2 = rng(i*17+11)*20;
+        const angle = Math.PI/4;
+        const x = cx + r1*Math.cos(angle) - r2*Math.sin(angle) + 20;
+        const y = cy + r1*Math.sin(angle) + r2*Math.cos(angle) - 10;
+        points.push([x,y]);
+      }
+      // Draw points
+      ctx3.fillStyle='rgba(79,70,229,0.25)';
+      points.forEach(([x,y]) => {
+        ctx3.beginPath(); ctx3.arc(x,y,3,0,Math.PI*2); ctx3.fill();
+      });
+      // Draw PC1 arrow
+      function arrow2(x1,y1,x2,y2,color,w){
+        ctx3.strokeStyle=color; ctx3.fillStyle=color; ctx3.lineWidth=w;
+        ctx3.beginPath(); ctx3.moveTo(x1,y1); ctx3.lineTo(x2,y2); ctx3.stroke();
+        const a=Math.atan2(y2-y1,x2-x1);
+        ctx3.beginPath();
+        ctx3.moveTo(x2,y2);
+        ctx3.lineTo(x2-10*Math.cos(a-0.3),y2-10*Math.sin(a-0.3));
+        ctx3.lineTo(x2-10*Math.cos(a+0.3),y2-10*Math.sin(a+0.3));
+        ctx3.closePath(); ctx3.fill();
+      }
+      const angle = Math.PI/4;
+      arrow2(cx+20-80*Math.cos(angle), cy-10-80*Math.sin(angle),
+             cx+20+80*Math.cos(angle), cy-10+80*Math.sin(angle), '#059669', 3);
+      arrow2(cx+20-25*Math.cos(angle+Math.PI/2), cy-10-25*Math.sin(angle+Math.PI/2),
+             cx+20+25*Math.cos(angle+Math.PI/2), cy-10+25*Math.sin(angle+Math.PI/2), '#d97706', 2);
+      ctx3.font='bold 13px Inter';
+      ctx3.fillStyle='#059669';
+      ctx3.fillText('PC1 (most variance)', cx+20+80*Math.cos(angle)+8, cy-10+80*Math.sin(angle)+4);
+      ctx3.fillStyle='#d97706';
+      ctx3.fillText('PC2', cx+20+25*Math.cos(angle+Math.PI/2)+8, cy-10+25*Math.sin(angle+Math.PI/2));
+    })();
+
+    initNumericCheck('ex1-input','ex1-btn','ex1-feedback', 5, 'A·v = [[5,0],[0,3]]·[1,0] = [5×1+0×0, 0×1+3×0] = [5, 0]. First component is 5.');
+    initNumericCheck('ex2-input','ex2-btn','ex2-feedback', 5, 'A·v = [5,0] = λ·[1,0]. So λ×1 = 5, meaning λ = 5. The eigenvalue is 5, meaning this direction gets stretched by a factor of 5.');
+    initMCQ('ex3', 2, 'The first principal component is the eigenvector with the largest eigenvalue — it points in the direction where the data varies most. This is the "most informative" direction to keep when reducing dimensions.');
+  </script>
+</body>
+</html>

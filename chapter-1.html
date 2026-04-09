@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.1: Vectors & Scalars — Linear Algebra for AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+</head>
+<body>
+
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📐 Linear Algebra for AI</span></a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">Chapter 1 — Vectors &amp; Scalars</span>
+      <div class="top-bar-nav">
+        <a href="index.html">← Home</a>
+        <a href="chapter-2.html" class="next-btn">Next Chapter →</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="chapter-tag">📐 Chapter 1 of 6</div>
+      <h1 class="chapter-title">Vectors &amp; Scalars</h1>
+      <p class="chapter-intro">Everything in linear algebra starts here. A scalar is just a number. A vector is a list of numbers. Simple as that — but from these two tiny ideas, we can describe almost anything in the universe.</p>
+
+      <!-- SCALARS -->
+      <h2>What is a Scalar?</h2>
+      <p>A <strong>scalar</strong> is a single number. Temperature, price, age, speed — these are all scalars. There's no direction, no list, just one value.</p>
+
+      <div class="callout callout-concept">
+        <div class="callout-header"><span class="icon">💡</span> Key Concept</div>
+        <p>A <strong>scalar</strong> is a plain number. Examples: <span class="inline-math">5</span>, <span class="inline-math">-3.7</span>, <span class="inline-math">π</span>. That's it.</p>
+      </div>
+
+      <!-- VECTORS -->
+      <h2>What is a Vector?</h2>
+      <p>A <strong>vector</strong> is an ordered list of numbers. Instead of one number, you have several — grouped together because they all describe the same thing.</p>
+      <p>Imagine you want to describe a house. One number isn't enough — you might want to capture its size (sq ft), number of bedrooms, age, and price. Put those four numbers together in order, and you have a vector:</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix-label" style="font-weight:700; color:var(--indigo);">house =</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell">1850</div></div>
+            <div class="matrix-row"><div class="matrix-cell">3</div></div>
+            <div class="matrix-row"><div class="matrix-cell">22</div></div>
+            <div class="matrix-row"><div class="matrix-cell">285000</div></div>
+          </div>
+          <div style="text-align:left; font-size:0.82rem; color:var(--text-muted); line-height:1.8;">
+            ← sq ft<br>← bedrooms<br>← years old<br>← price ($)
+          </div>
+        </div>
+        <div class="vis-caption">A vector describing a house — four numbers, one object.</div>
+      </div>
+
+      <p>Each number in a vector is called an <strong>element</strong> or <strong>component</strong>. The number of components is the vector's <strong>dimension</strong>. Our house vector is 4-dimensional.</p>
+
+      <div class="callout callout-concept">
+        <div class="callout-header"><span class="icon">💡</span> Notation</div>
+        <p>We write vectors with a bold letter or an arrow: <strong>v</strong> or v⃗. We write the components stacked vertically (a <em>column vector</em>) or horizontally in brackets. A vector in n dimensions lives in ℝⁿ — "n-dimensional real space."</p>
+      </div>
+
+      <!-- GEOMETRIC VIEW -->
+      <h2>The Geometric View</h2>
+      <p>In 2D, a vector like <span class="inline-math">[3, 2]</span> is an arrow pointing from the origin to the point (3, 2). Its <strong>direction</strong> tells you which way it points. Its <strong>magnitude</strong> (length) tells you how far.</p>
+
+      <div class="vis-box">
+        <svg class="vector-canvas" viewBox="0 0 320 220">
+          <!-- Grid -->
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#4f46e5"/>
+            </marker>
+            <marker id="arrowhead2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
+            </marker>
+          </defs>
+          <!-- Grid lines -->
+          <g stroke="#e5e7eb" stroke-width="1">
+            <line x1="40" y1="20" x2="40" y2="200"/>
+            <line x1="90" y1="20" x2="90" y2="200"/>
+            <line x1="140" y1="20" x2="140" y2="200"/>
+            <line x1="190" y1="20" x2="190" y2="200"/>
+            <line x1="240" y1="20" x2="240" y2="200"/>
+            <line x1="290" y1="20" x2="290" y2="200"/>
+            <line x1="20" y1="40" x2="310" y2="40"/>
+            <line x1="20" y1="90" x2="310" y2="90"/>
+            <line x1="20" y1="140" x2="310" y2="140"/>
+            <line x1="20" y1="190" x2="310" y2="190"/>
+          </g>
+          <!-- Axes -->
+          <line x1="40" y1="190" x2="295" y2="190" stroke="#9ca3af" stroke-width="1.5"/>
+          <line x1="40" y1="190" x2="40" y2="25" stroke="#9ca3af" stroke-width="1.5"/>
+          <!-- Axis labels -->
+          <text x="297" y="194" font-size="11" fill="#9ca3af">x</text>
+          <text x="35" y="20" font-size="11" fill="#9ca3af">y</text>
+          <text x="87" y="203" font-size="10" fill="#9ca3af">1</text>
+          <text x="137" y="203" font-size="10" fill="#9ca3af">2</text>
+          <text x="187" y="203" font-size="10" fill="#9ca3af">3</text>
+          <text x="237" y="203" font-size="10" fill="#9ca3af">4</text>
+          <text x="30" y="143" font-size="10" fill="#9ca3af">1</text>
+          <text x="30" y="93" font-size="10" fill="#9ca3af">2</text>
+          <text x="30" y="43" font-size="10" fill="#9ca3af">3</text>
+          <!-- Vector v = [3, 2] -->
+          <line x1="40" y1="190" x2="228" y2="92" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+          <text x="155" y="130" font-size="12" fill="#4f46e5" font-weight="700">v = [3, 2]</text>
+          <!-- Dot at tip -->
+          <circle cx="240" cy="90" r="4" fill="#4f46e5"/>
+          <!-- Dashed components -->
+          <line x1="40" y1="190" x2="238" y2="190" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="240" y1="190" x2="240" y2="93" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="130" y="207" font-size="10" fill="#4f46e5" opacity="0.7">→ 3</text>
+          <text x="248" y="145" font-size="10" fill="#4f46e5" opacity="0.7">↑ 2</text>
+        </svg>
+        <div class="vis-caption">The vector [3, 2] as an arrow from the origin. It goes 3 units right and 2 units up.</div>
+      </div>
+
+      <!-- VECTOR OPERATIONS -->
+      <h2>Vector Operations</h2>
+      <h3>Scalar Multiplication</h3>
+      <p>Multiplying a vector by a scalar stretches or shrinks it. Every component gets multiplied by that number.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix-label">2 ×</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell">3</div></div>
+            <div class="matrix-row"><div class="matrix-cell">1</div></div>
+          </div>
+          <div class="matrix-label">=</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell result">6</div></div>
+            <div class="matrix-row"><div class="matrix-cell result">2</div></div>
+          </div>
+        </div>
+        <div class="vis-caption">Multiply each component by 2. The vector doubles in length, keeps its direction.</div>
+      </div>
+
+      <h3>Vector Addition</h3>
+      <p>Add two vectors by adding their components pairwise. They must be the same dimension.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell">1</div></div>
+            <div class="matrix-row"><div class="matrix-cell">4</div></div>
+          </div>
+          <div class="matrix-label">+</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell">3</div></div>
+            <div class="matrix-row"><div class="matrix-cell">-1</div></div>
+          </div>
+          <div class="matrix-label">=</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell result">4</div></div>
+            <div class="matrix-row"><div class="matrix-cell result">3</div></div>
+          </div>
+        </div>
+        <div class="vis-caption">1+3 = 4, 4+(−1) = 3. Add component by component.</div>
+      </div>
+
+      <!-- MAGNITUDE -->
+      <h2>Magnitude (Length of a Vector)</h2>
+      <p>The magnitude of a vector is its length — the distance from the origin to the tip of the arrow. We use the Pythagorean theorem extended to as many dimensions as we need.</p>
+
+      <div class="math-block">
+        ‖<strong>v</strong>‖ = √(v₁² + v₂² + … + vₙ²)
+      </div>
+
+      <p>For <span class="inline-math">v = [3, 4]</span>: magnitude = √(3² + 4²) = √(9 + 16) = √25 = <strong>5</strong>.</p>
+
+      <!-- AI CONNECTION -->
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Feature Vectors &amp; Embeddings</div>
+        <p>Every piece of data fed into an AI model is a vector. When you type a sentence into ChatGPT, each word is converted into a <strong>word embedding</strong> — a vector of hundreds of numbers that captures its meaning.</p>
+        <p>The word "king" might be the vector <span class="inline-math">[0.2, -0.8, 0.5, …]</span> in 512 dimensions. "Queen" is a nearby vector. "Banana" is far away. The AI learns these vectors by reading billions of text examples — and the geometry of the vector space encodes semantic relationships.</p>
+        <p>The famous example: <strong>king − man + woman ≈ queen</strong>. That's vector addition at work.</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Input Features</div>
+        <p>In a machine learning model that predicts house prices, each house is represented as a feature vector: <span class="inline-math">[sq_ft, bedrooms, bathrooms, age, zip_code, …]</span>. The model learns to map these vectors to a predicted price. Without vectors, there's no way to feed structured data into a neural network.</p>
+      </div>
+
+      <!-- EXERCISES -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Scalar or Vector?</h3>
+        </div>
+        <p class="exercise-question">Which of the following is a <strong>vector</strong>?</p>
+        <div class="ex-options" id="ex1">
+          <button class="ex-option"><span class="option-letter">A</span> The temperature outside: 72°F</button>
+          <button class="ex-option"><span class="option-letter">B</span> Your age: 28</button>
+          <button class="ex-option"><span class="option-letter">C</span> A movie described by [Action: 0.9, Comedy: 0.1, Drama: 0.3, Thriller: 0.7]</button>
+          <button class="ex-option"><span class="option-letter">D</span> The number π</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Vector Addition</h3>
+        </div>
+        <p class="exercise-question">Add these two vectors:<br><br>
+          <strong>a</strong> = [2, 5] &nbsp;&nbsp; <strong>b</strong> = [4, −2]<br><br>
+          What is the <strong>second component</strong> (the bottom number) of <strong>a + b</strong>?
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex2-input" placeholder="?" />
+          <button class="btn-check" id="ex2-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex2-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Scalar Multiplication</h3>
+        </div>
+        <p class="exercise-question">If <strong>v</strong> = [3, −1, 2] and you multiply by the scalar 4, what is the <strong>third component</strong> of the result?</p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex3-input" placeholder="?" />
+          <button class="btn-check" id="ex3-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex3-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Magnitude</h3>
+        </div>
+        <p class="exercise-question">What is the magnitude of the vector <strong>v</strong> = [0, 5]? (Hint: think Pythagorean theorem.)</p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex4-input" placeholder="?" />
+          <button class="btn-check" id="ex4-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex4-feedback"></div>
+      </div>
+
+      <button class="mark-complete-btn" id="mark-complete" data-chapter="chapter-1">
+        Mark Chapter Complete →
+      </button>
+
+      <div class="chapter-nav-footer">
+        <a href="index.html">← Overview</a>
+        <a href="chapter-2.html" class="next-chapter">Chapter 2: Matrices →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+    initMCQ('ex1', 2, 'A vector is an ordered list of numbers — option C has four components. A, B, and D are all single numbers (scalars).');
+    initNumericCheck('ex2-input','ex2-btn','ex2-feedback', 3, '5 + (−2) = 3. Add each component: [2+4, 5+(−2)] = [6, 3].');
+    initNumericCheck('ex3-input','ex3-btn','ex3-feedback', 8, '4 × 2 = 8. Each component gets multiplied: 4×[3, −1, 2] = [12, −4, 8].');
+    initNumericCheck('ex4-input','ex4-btn','ex4-feedback', 5, '√(0² + 5²) = √25 = 5. The vector [0, 5] is 5 units straight up.');
+  </script>
+</body>
+</html>

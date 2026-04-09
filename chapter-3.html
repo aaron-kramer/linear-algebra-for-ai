@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.3: Matrix Multiplication — Linear Algebra for AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📐 Linear Algebra for AI</span></a>
+      <span class="logo-sub">From square one</span>
+    </div>
+    <div class="sidebar-progress">
+      <div class="progress-label">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+      <div class="progress-text">0 of 6 chapters complete</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Chapters</div>
+      <a href="index.html" class="sidebar-link">🏠 Overview</a>
+      <a href="chapter-1.html" class="sidebar-link" data-chapter="chapter-1"><span class="chapter-num">1</span> Vectors &amp; Scalars</a>
+      <a href="chapter-2.html" class="sidebar-link" data-chapter="chapter-2"><span class="chapter-num">2</span> Matrices</a>
+      <a href="chapter-3.html" class="sidebar-link" data-chapter="chapter-3"><span class="chapter-num">3</span> Matrix Multiplication</a>
+      <a href="chapter-4.html" class="sidebar-link" data-chapter="chapter-4"><span class="chapter-num">4</span> Dot Products &amp; Similarity</a>
+      <a href="chapter-5.html" class="sidebar-link" data-chapter="chapter-5"><span class="chapter-num">5</span> Linear Transformations</a>
+      <a href="chapter-6.html" class="sidebar-link" data-chapter="chapter-6"><span class="chapter-num">6</span> Eigenvalues &amp; PCA</a>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="top-bar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <span class="top-bar-title">Chapter 3 — Matrix Multiplication</span>
+      <div class="top-bar-nav">
+        <a href="chapter-2.html">← Ch.2</a>
+        <a href="chapter-4.html" class="next-btn">Next Chapter →</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="chapter-tag">📐 Chapter 3 of 6</div>
+      <h1 class="chapter-title">Matrix Multiplication</h1>
+      <p class="chapter-intro">This is the most important operation in all of AI. Every time ChatGPT generates a token, it's doing matrix multiplication. It looks a little odd at first — but the logic clicks, and once it does, you'll see it everywhere.</p>
+
+      <div class="callout callout-warning">
+        <div class="callout-header"><span class="icon">⚠️</span> Not what you'd expect</div>
+        <p>Matrix multiplication is <em>not</em> just multiplying element by element. That would be too simple. The rule is different — and it's different for a very good reason that we'll explain below.</p>
+      </div>
+
+      <h2>The Rule: Rows × Columns</h2>
+      <p>To compute the product <span class="inline-math">C = A × B</span>, each entry in C is computed by taking a <strong>row of A</strong> and a <strong>column of B</strong>, multiplying their elements pairwise, and summing the results.</p>
+      <p>Specifically: <span class="inline-math">C[i][j] = sum of (A[i][k] × B[k][j]) for all k</span></p>
+
+      <div class="callout callout-concept">
+        <div class="callout-header"><span class="icon">💡</span> The Size Rule</div>
+        <p>You can only multiply A × B if the <strong>number of columns in A equals the number of rows in B</strong>.</p>
+        <p>If A is m×n and B is n×p, then C = A×B is m×p. The inner dimensions must match; the result takes the outer dimensions.</p>
+      </div>
+
+      <h2>A Step-by-Step Example</h2>
+      <p>Let's multiply two 2×2 matrices. We'll work through every cell.</p>
+
+      <div class="vis-box" id="matmul-demo">
+        <div class="matrix-wrap">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-bottom:0.3rem;">A</div>
+            <div class="matrix">
+              <div class="matrix-row"><div class="matrix-cell highlight" id="a11">1</div><div class="matrix-cell highlight" id="a12">2</div></div>
+              <div class="matrix-row"><div class="matrix-cell" id="a21">3</div><div class="matrix-cell" id="a22">4</div></div>
+            </div>
+          </div>
+          <div class="matrix-label">×</div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-bottom:0.3rem;">B</div>
+            <div class="matrix">
+              <div class="matrix-row"><div class="matrix-cell highlight" id="b11">5</div><div class="matrix-cell" id="b12">6</div></div>
+              <div class="matrix-row"><div class="matrix-cell highlight" id="b21">7</div><div class="matrix-cell" id="b22">8</div></div>
+            </div>
+          </div>
+          <div class="matrix-label">=</div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-bottom:0.3rem;">C</div>
+            <div class="matrix">
+              <div class="matrix-row"><div class="matrix-cell result" id="c11">19</div><div class="matrix-cell" id="c12">22</div></div>
+              <div class="matrix-row"><div class="matrix-cell" id="c21">43</div><div class="matrix-cell" id="c22">50</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1rem; text-align:left; max-width:500px; margin-left:auto; margin-right:auto;">
+          <p style="font-size:0.88rem; color:var(--text-mid);">
+            <strong>C[1][1]</strong> = Row 1 of A · Column 1 of B = (1×5) + (2×7) = 5 + 14 = <strong>19</strong><br>
+            <strong>C[1][2]</strong> = Row 1 of A · Column 2 of B = (1×6) + (2×8) = 6 + 16 = <strong>22</strong><br>
+            <strong>C[2][1]</strong> = Row 2 of A · Column 1 of B = (3×5) + (4×7) = 15 + 28 = <strong>43</strong><br>
+            <strong>C[2][2]</strong> = Row 2 of A · Column 2 of B = (3×6) + (4×8) = 18 + 32 = <strong>50</strong>
+          </p>
+        </div>
+        <div class="vis-caption">The highlighted row and column produce the top-left entry: 19.</div>
+      </div>
+
+      <h2>Matrix × Vector</h2>
+      <p>The most common operation in AI is multiplying a matrix by a vector. This is how a neural network layer processes an input: the weight matrix transforms the input vector into an output vector.</p>
+
+      <div class="vis-box">
+        <div class="matrix-wrap">
+          <div class="matrix">
+            <div class="matrix-row"><div class="matrix-cell highlight">2</div><div class="matrix-cell highlight">1</div></div>
+            <div class="matrix-row"><div class="matrix-cell">0</div><div class="matrix-cell">3</div></div>
+            <div class="matrix-row"><div class="matrix-cell">1</div><div class="matrix-cell">-1</div></div>
+          </div>
+          <div class="matrix-label">×</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell highlight">4</div></div>
+            <div class="matrix-row"><div class="matrix-cell highlight">2</div></div>
+          </div>
+          <div class="matrix-label">=</div>
+          <div class="vector-display">
+            <div class="matrix-row"><div class="matrix-cell result">10</div></div>
+            <div class="matrix-row"><div class="matrix-cell result">6</div></div>
+            <div class="matrix-row"><div class="matrix-cell result">2</div></div>
+          </div>
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-mid); margin-top:0.75rem; text-align:left; max-width:400px; margin-left:auto; margin-right:auto;">
+          Row 1: (2×4)+(1×2) = 8+2 = <strong>10</strong><br>
+          Row 2: (0×4)+(3×2) = 0+6 = <strong>6</strong><br>
+          Row 3: (1×4)+(−1×2) = 4−2 = <strong>2</strong>
+        </div>
+        <div class="vis-caption">A 3×2 matrix times a 2×1 vector produces a 3×1 vector.</div>
+      </div>
+
+      <h2>Why This Rule?</h2>
+      <p>The row-times-column rule isn't arbitrary. Each element of the output measures how much the input "aligns" with a particular direction. This is the foundation of the dot product (Chapter 4) and how neural networks detect patterns — each row of the weight matrix is asking "how much does the input look like this pattern?"</p>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — The Neural Network Forward Pass</div>
+        <p>A single layer of a neural network does exactly one thing: <strong>y = W × x + b</strong></p>
+        <p>Where <strong>W</strong> is the weight matrix (what the layer learned), <strong>x</strong> is the input vector, <strong>b</strong> is a bias vector (a small offset), and <strong>y</strong> is the output.</p>
+        <p>A deep neural network with 100 layers just does this 100 times in sequence. GPT-4 has 96 layers and 96 of these matrix multiplications happen for every single token it generates.</p>
+        <p>Matrix multiplication is why GPUs are so important for AI — they are designed to perform thousands of these multiplications in parallel.</p>
+      </div>
+
+      <div class="callout callout-ai">
+        <div class="callout-header"><span class="icon">🤖</span> AI Connection — Batching Inputs</div>
+        <p>When training a neural network, you don't process one example at a time — you process a whole <strong>batch</strong> of examples simultaneously. If your batch has 32 examples and each is a 512-dimensional vector, your input is a 32×512 matrix. The weight matrix transforms the entire batch in a single matrix multiplication. This is how modern AI can train on millions of examples efficiently.</p>
+      </div>
+
+      <!-- EXERCISES -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Can We Multiply?</h3>
+        </div>
+        <p class="exercise-question">Which of the following matrix multiplications is <strong>valid</strong>? Remember: the number of columns in the first matrix must equal the number of rows in the second.</p>
+        <div class="ex-options" id="ex1">
+          <button class="ex-option"><span class="option-letter">A</span> A is 3×4, B is 3×4 → A × B</button>
+          <button class="ex-option"><span class="option-letter">B</span> A is 2×3, B is 3×5 → A × B</button>
+          <button class="ex-option"><span class="option-letter">C</span> A is 5×2, B is 5×2 → A × B</button>
+          <button class="ex-option"><span class="option-letter">D</span> A is 4×4, B is 3×4 → A × B</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Compute an Entry</h3>
+        </div>
+        <p class="exercise-question">
+          A = [[2, 3], [1, 4]] &nbsp; B = [[1, 0], [2, 1]]<br><br>
+          What is the value of <strong>C[1][2]</strong> in C = A × B?<br>
+          (Row 1 of A dotted with Column 2 of B)
+        </p>
+        <div class="ex-input-row">
+          <input type="number" class="ex-input" id="ex2-input" placeholder="?" />
+          <button class="btn-check" id="ex2-btn">Check</button>
+        </div>
+        <div class="ex-feedback" id="ex2-feedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <span class="ex-tag">Exercise</span>
+          <h3>Result Dimensions</h3>
+        </div>
+        <p class="exercise-question">If A is a 4×6 matrix and B is a 6×3 matrix, what are the dimensions of C = A × B?</p>
+        <div class="ex-options" id="ex3">
+          <button class="ex-option"><span class="option-letter">A</span> 6×6</button>
+          <button class="ex-option"><span class="option-letter">B</span> 4×3</button>
+          <button class="ex-option"><span class="option-letter">C</span> 4×6</button>
+          <button class="ex-option"><span class="option-letter">D</span> 6×3</button>
+        </div>
+        <div class="ex-feedback"></div>
+      </div>
+
+      <button class="mark-complete-btn" id="mark-complete" data-chapter="chapter-3">
+        Mark Chapter Complete →
+      </button>
+
+      <div class="chapter-nav-footer">
+        <a href="chapter-2.html">← Ch.2: Matrices</a>
+        <a href="chapter-4.html" class="next-chapter">Ch.4: Dot Products →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/progress.js"></script>
+  <script>
+    initMCQ('ex1', 1, 'A(2×3) × B(3×5): the inner dimensions match (3=3), so this is valid. The result is a 2×5 matrix. Options A and C fail because inner dims don\'t match. D fails because 4≠3.');
+    initNumericCheck('ex2-input','ex2-btn','ex2-feedback', 3, 'Row 1 of A = [2, 3]. Column 2 of B = [0, 1]. (2×0)+(3×1) = 0+3 = 3.');
+    initMCQ('ex3', 1, 'A(4×6) × B(6×3) = C(4×3). The outer dimensions of A and B give the result dimensions.');
+  </script>
+</body>
+</html>
